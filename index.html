@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Usage Monitor Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1><span class="icon">⚡</span> Electricity Usage Monitor</h1>
+            <div class="refresh-btn" id="refreshData">
+                <span>🔄</span> Refresh Data
+            </div>
+        </header>
+
+        <div class="stats-section">
+            <div class="stat-card total-usage">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3>Total Units Consumed Today</h3>
+                    <div class="stat-value" id="totalUnits">
+                        <span class="loading">Loading...</span>
+                    </div>
+                    <div class="stat-unit">kWh</div>
+                </div>
+            </div>
+            <div class="stat-card avg-usage">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-content">
+                    <h3>Average Hourly Usage</h3>
+                    <div class="stat-value" id="avgUsage">
+                        <span class="loading">--</span>
+                    </div>
+                    <div class="stat-unit">kWh/hour</div>
+                </div>
+            </div>
+            <div class="stat-card peak-usage">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-content">
+                    <h3>Peak Usage Today</h3>
+                    <div class="stat-value" id="peakUsage">
+                        <span class="loading">--</span>
+                    </div>
+                    <div class="stat-unit">kWh</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2>Hourly Electricity Consumption</h2>
+                    <div class="chart-controls">
+                        <label for="hourlyChartType">Chart Type:</label>
+                        <select id="hourlyChartType" class="chart-type-select">
+                            <option value="area">Area Chart</option>
+                            <option value="line">Line Chart</option>
+                            <option value="column">Column Chart</option>
+                            <option value="spline">Spline Chart</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="hourlyChart" class="chart"></div>
+                <div class="error-message" id="hourlyChartError" style="display: none;">
+                    <span>⚠️</span> Failed to load hourly data. Please try refreshing.
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2>Weekly Comparison</h2>
+                    <div class="chart-controls">
+                        <label for="weeklyChartType">Chart Type:</label>
+                        <select id="weeklyChartType" class="chart-type-select">
+                            <option value="column">Column Chart</option>
+                            <option value="bar">Bar Chart</option>
+                            <option value="line">Line Chart</option>
+                            <option value="area">Area Chart</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="weeklyChart" class="chart"></div>
+                <div class="error-message" id="weeklyChartError" style="display: none;">
+                    <span>⚠️</span> Failed to load weekly data. Please try refreshing.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 Electricity Usage Monitor. Data updates every hour.</p>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading dashboard data...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
